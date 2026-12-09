@@ -1,6 +1,26 @@
 %!TEX root = ../thesis.tex
 
-\section{メカニズム}
+本章では,ハードウェアの構築の容易性を考慮し,
+入手性の良い要素部品を採用したハードウェアの
+設計と製作について述べる.
+
+\section{メカニズム全体構成}
+
+本プラットフォームで使用するロボットのメカニズムは,
+脚部を含む胴体部, counterweight, boom,回転部の4つ
+の要素から構成される脚移動ロボットである.
+胴体部には移動動作を担う脚が搭載されており,
+ counterweightは脚で胴体を
+支える重量を軽減するための重りである. boomは胴体部
+とcounterweightを接続する部材であり,回転部は胴体部
+とboomを接続し,回転台へ接続させる.回転部は脚で移動
+する際,円を描きながら移動するための回転軸となる.
+本プラットフォームで使用するロボットは構築の
+容易性を考慮し,主要構造材にLEGO部品を採用している.
+メカニズムはStudio 2.0上で設計しており, Fig. 3.1に
+メカニズムの全体構成を示す.
+
+\newpage
 
 \begin{figure}[hbtp]
   \centering
@@ -10,8 +30,25 @@
  \label{Fig:lego}
 \end{figure}
 
-\section{構成要素}
+\section{モータ}
 
+ロボットに搭載するモータはM5stack社製の
+Unit Roller485を使用した（Fig. 3.2）.本モータの
+仕様をTable 3.1に示す.
 
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.4]
+      {images/png/motor.png}
+ \caption{Unit Roller485 ( source: [3] )}
+ \label{Fig:motor}
+\end{figure}
+
+ロボットには計5つのモータが搭載されている.
+Studio 2.0を用いてメカニズム全体を設計する際,
+モータについてはAutodesk Inventor Professional
+ 2026で3Dモデルを作成し, Studio 2.0へインポート
+ した.モータは,前節のFig. 3.1において緑色で示され
+ ている.
 
 \newpage
