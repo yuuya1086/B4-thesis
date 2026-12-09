@@ -44,7 +44,32 @@ Unit Roller485を使用した（Fig. 3.2）.本モータの
  \label{Fig:motor}
 \end{figure}
 
-ロボットには計5つのモータが搭載されている.
+\begin{table}[h]
+    \centering
+    \caption{Specifications of the motor}
+    \label{tab:hogehoge}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        Parameters & Unit & Number \\ \hline
+        Voltage Range (PWR-485) & V & 6 $\sim$ 16 \\ \hline
+        Voltage (Grove) & V & 5 \\ \hline
+        Max Continuous Phase Current & A & 0.5 \\ \hline
+        Peak Phase Current & A & 1.0 \\ \hline
+        Output Torque (at 16V, 927mA) & Nm & 0.065 \\ \hline
+        Output Torque (at 5V, 350mA) & Nm & 0.021 \\ \hline
+        Speed Constant (KV) & rpm/V & 200 \\ \hline
+        Speed (at 16V, 50g load) & rpm & 2100 \\ \hline
+        Speed (at 16V, 500g max load) & rpm & 560 \\ \hline
+        Standby Current (at 16V) & mA & 32 \\ \hline
+        Noise & dB & 48 \\ \hline
+        Operating Temperature & $^\circ$C & 0 $\sim$ 40 \\ \hline
+        Dimensions & mm & 40.0 $\times$ 40.0 $\times$ 40.0 \\ \hline
+        Weight & g & 82.9 \\ \hline
+    \end{tabular}
+\end{table}
+
+ロボットには計5つのモータが搭載されている.モータは,
+LEGO部品の取り付けが可能となっている.
 Studio 2.0を用いてメカニズム全体を設計する際,
 モータについてはAutodesk Inventor Professional
  2026で3Dモデルを作成し, Studio 2.0へインポート
