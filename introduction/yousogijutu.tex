@@ -26,14 +26,14 @@ $\gamma \in [0, 1)$ は将来の報酬に対する重みを
 行動 $a_t$ によって環境は状態遷移確率 $P$ に基づいて
 次の状態 $s_{t+1}$ へと遷移し,
 報酬関数 $R$ に従って報酬 $r_t$ をエージェントに
-与える.Fig. 2.1に示すように,エージェントは行動を
+与える. Fig. 2.1に示すように,エージェントは行動を
 選択し,次の状態と報酬を受け取るという一連の相互作用を
 繰り返して報酬を蓄積していく.
 \begin{figure}[hbtp]
   \centering
  \includegraphics[keepaspectratio, scale=0.4]
       {images/png/RL.png}
- \caption{Agent–Environment Interaction in Reinforcement Learning}
+ \caption{Agent - Environment Interaction in Reinforcement Learning}
  \label{Fig:RL}
 \end{figure}
 
@@ -51,3 +51,5 @@ $\gamma \in [0, 1)$ は将来の報酬に対する重みを
   \label{eq:discounted_return}
 \end{equation}
 
+このように強化学習は,エージェントが試行錯誤を通じて
+最適な動作を獲得できる点に大きな特徴がある.
