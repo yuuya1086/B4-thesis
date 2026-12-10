@@ -1,8 +1,8 @@
 %!TEX root = ../thesis.tex
 
-本章では,ハードウェアの構築の容易性を考慮し,
-入手性の良い要素部品を採用したハードウェアの
-設計と製作について述べる.
+本章では,メカニズムの構築の容易性を考慮し,
+入手性の良い要素部品を採用したメカニズムの
+設計について述べる.
 
 \section{メカニズム全体構成}
 
@@ -12,9 +12,9 @@
 胴体部には移動動作を担う脚部が搭載されている.
  counterweightとは脚で胴体を支える重量を軽減
 するための重りである. boomは胴体部
-とcounterweightを接続する部材であり,回転部は胴体部
-とboomを接続し,回転台へ接続させる.回転部は脚で移動
-する際,円を描きながら移動するための回転軸となる.
+とcounterweightを接続する部材であり,回転部はboomを
+介して胴体部を回転台へ接続させる.回転部はロボットが
+移動する際,円を描きながら移動するための回転軸となる.
 本プラットフォームで使用するロボットは構築の容易性を
 考慮し,主要構造材にLEGO部品を採用している.
 これにより,加工を必要とせず,短時間で組立て及び再構築
@@ -71,14 +71,16 @@ Unit Roller485を使用した（Fig. \ref{Fig:motor}）.
 \end{table}
 
 ロボットには計5つのモータが搭載されている.モータは,
-LEGO部品の取り付けて組合せることが可能となっている.
+LEGO部品を取り付けて組み合わせることが可能となっている.
 Studio 2.0を用いてメカニズム全体を設計する際,
 モータについてはAutodesk Inventor Professional
  2026で3Dモデルを作成し, Studio 2.0へインポート
 した.モータは,前節の Fig. \ref{Fig:lego}において
 緑色で示されており, Fig. \ref{Fig:motor number}に
 示すように,各モータには0から4の番号を割り当てており,
-以降ではこの番号を用いて表記する.
+以降ではこの番号を用いて表記する.また,本ロボットでの
+各モータの機能については, Table \ref{tab:motor}
+に示す.
 
 \begin{figure}[hbtp]
   \centering
@@ -87,6 +89,24 @@ Studio 2.0を用いてメカニズム全体を設計する際,
  \caption{motor number}
  \label{Fig:motor number}
 \end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Functions of each motor (Detailed)}
+  \label{tab:motor}
+  \renewcommand{\arraystretch}{1.25} % 行間にゆとりを持たせる
+  \begin{tabular}{cll}
+    \hline
+    \textbf{モータ番号} & \textbf{配置箇所} & \textbf{主な役割・機能} \\
+    \hline
+    ⓪ & 回転部 & 移動距離の測定 \\
+    ① & boom中央 & boomの支点（上下方向の回転軸） \\
+    ② & 胴体部 & 転倒時の姿勢復帰 \\
+    ③ & 脚部 & 脚の駆動（左右方向・傾き制御） \\
+    ④ & 脚部 & 脚の駆動（上下方向・地面の押し出し） \\
+    \hline
+  \end{tabular}
+\end{table}
 
 \newpage
 
@@ -99,6 +119,8 @@ Studio 2.0を用いてメカニズム全体を設計する際,
 
 Fig. \ref{Fig:body}に示すように,胴体部には脚部が
 含まれており,脚を駆動するモータが2台搭載されている.
+また,胴体部が転倒した際に復帰するためのモータ②が
+胴体部とboomの間に取り付けられている.
 \begin{figure}[hbtp]
   \centering
  \includegraphics[keepaspectratio, scale=0.4]
@@ -120,10 +142,23 @@ counterweightとは,脚を駆動するモータにかかる負荷を
 転倒時の衝撃を緩和してロボットの破損を防いだりする役割
 を持つ. Fig. \ref{Fig:lego}に示すように,
 boomの反対側のcounterweightの部分に重りを搭載する.
-counterweightの計算については,第5章の？節でおこなう.
+counterweightの計算については,第5章の？節で行う.
 
 \subsection{boom}
 
+boomは, Fig. \ref{Fig:motor number}に示す回転の
+中心であるモータ①を支点としてロボットの胴体部と
+counterweightを連結・支持する役割を持つ.
+boomと回転部を組み合わせることで,
+ロボットの移動が円周上に拘束されるため,
+横方向への転倒を防ぎながら動作検証を行うことができる.
+
 \subsection{回転部}
+
+回転部はロボット全体を支える土台であり,boomを介して
+胴体部と接続することで,水平方向の回転を可能にする.
+また,回転部に配置されたモータ⓪は,回転角度を計測する
+センサとして機能し,ロボットの移動距離の測定を行う
+役割を持つ.
 
 \newpage
