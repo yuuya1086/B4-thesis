@@ -1,3 +1,53 @@
 %!TEX root = ../thesis.tex
 
 \section{強化学習}
+
+強化学習は,環境と相互作用するエージェントが,
+試行錯誤を通じて得られる報酬の総和を最大化する
+ように,行動選択の指針である方策を学習する機械学習
+の一種である.強化学習は,一般的にはマルコフ決定過程
+（Markov Decision Process, MDP）と呼ばれるモデル
+が成立する環境を対象とする. MDPは5つの要素からなる
+タプル$(\mathcal{S}, \mathcal{A}, P, R, \gamma)$ 
+によって定義される.ここで, $\mathcal{S}$ は状態空間,
+$\mathcal{A}$ は行動空間, $P(s_{t+1} \mid s_t, a_t)$ 
+は状態 $s_t \in \mathcal{S}$ で
+行動 $a_t \in \mathcal{A}$ を選択した際に
+次の状態 $s_{t+1} \in \mathcal{S}$ へ遷移する
+状態遷移確率, $R(s_t, a_t)$ はその際に得られる
+報酬を定める報酬関数, 
+$\gamma \in [0, 1)$ は将来の報酬に対する重みを
+決定する割引率である.
+
+この枠組みにおいて, 離散時刻 $t$ でエージェントは
+環境から現在の状態 $s_t \in \mathcal{S}$を観測し, 
+現在の方策 $\pi(a_t \mid s_t)$ に従って
+行動 $a_t \in \mathcal{A}$ を選択・実行する.
+行動 $a_t$ によって環境は状態遷移確率 $P$ に基づいて
+次の状態 $s_{t+1}$ へと遷移し,
+報酬関数 $R$ に従って報酬 $r_t$ をエージェントに
+与える.Fig. 2.1に示すように,エージェントは行動を
+選択し,次の状態と報酬を受け取るという一連の相互作用を
+繰り返して報酬を蓄積していく.
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.5]
+      {images/png/RL.png}
+ \caption{Agent–Environment Interaction in Reinforcement Learning}
+ \label{Fig:RL}
+\end{figure}
+
+\newpage
+
+この一連の相互作用を繰り返す中で,エージェントは将来
+にわたって得られる累積報酬の期待値を
+最大化するような最適な方策 $\pi$ を学習することを
+目的とする.ここで、時刻 $t$ 以降の
+累積報酬の期待値 $G_t$ は、割引率 $\gamma$ を
+用いて式(2.1)のように定義される.
+
+\begin{equation}
+  G_t = \sum_{k=0}^{\infty} \gamma^k r_{t+k}
+  \label{eq:discounted_return}
+\end{equation}
+
