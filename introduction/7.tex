@@ -26,10 +26,10 @@
     LEGO Technic パーツ & \\
     モータ（Unit Roller485） & 5 \\
     スリップリング（SLIP RING 22MM 6WR MAX 240V 2A） & 1 \\
-    通信・電源ケーブル（26AWG） &  \\
-    フェルール端子（） & 5 \\
+    通信・電源ケーブル（耐熱電子ワイヤー AWG26） &  \\
+    フェルール端子（PHOENIX CONTACT AI 0.5-8 WH） & 17 \\
     DTECH USB to RS422 RS485 シリアル ポート コンバーター & 1 \\
-    PC & 1 \\
+    PC（Let's note） & 1 \\
     安定化電源 & 1 \\ 
     \hline
   \end{tabular}
@@ -37,5 +37,37 @@
 \newpage
 
 \subsection{ハードウェアの構成}
+
+Fig. \ref{Fig:hard}にハードウェアの構成を示す.
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.4]
+      {images/png/hard.png}
+ \caption{Hardware configuration}
+ \label{Fig:hard}
+\end{figure}
+\newpage
+Fig. \ref{Fig:hard}に示すように,
+ロボットの外部には制御用PC,安定化電源,
+およびUSB-RS485変換モジュールを配置し,
+機体側には5台のモータとスリップリングを
+搭載している.PCと各モータ間の通信にはRS485通信を
+採用した.また,ロボットは回転台を介して水平方向に
+旋回するため,回転に伴うケーブルのねじれを防ぐ目的
+でスリップリングを導入している.
+配線は,USB-RS485変換モジュールからの通信ケーブル
+と安定化電源からの電源ケーブルをまずモータ⓪に接続
+し,そこからデイジーチェーン接続によって
+スリップリング,モータ①～④へと順に接続する構成と
+した. Fig. \ref{Fig:jikki}に,このシステム構成を
+実機に実装した外観を示す.
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.4]
+      {images/png/jikki.jpg}
+ \caption{Hardware configuration of the real robot}
+ \label{Fig:jikki}
+\end{figure}
+\newpage
 
 \newpage
