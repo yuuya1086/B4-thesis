@@ -28,7 +28,7 @@
     スリップリング（SLIP RING 22MM 6WR MAX 240V 2A） & 1 \\
     通信・電源ケーブル（耐熱電子ワイヤー AWG26） &  \\
     フェルール端子（PHOENIX CONTACT AI 0.5-8 WH） & 17 \\
-    DTECH USB to RS422 RS485 シリアル ポート コンバーター & 1 \\
+    DTECH USB to RS422 RS485 シリアルポートコンバーター & 1 \\
     PC（Let's note） & 1 \\
     安定化電源 & 1 \\ 
     \hline
@@ -68,6 +68,47 @@ Fig. \ref{Fig:hard}に示すように,
  \caption{Hardware configuration of the real robot}
  \label{Fig:jikki}
 \end{figure}
-\newpage
+
+\section{ハードウェアの製作}
+
+本節では,ハードウェアの製作手順について述べる.
+まず機体構造については, Studio 2.0を用いて作成した
+組立て手順書に則って組立てを行う. Fig. \ref{Fig:kumi}
+にその手順書の一部を示す.なお,作成した手順書は
+本プラットフォームのGitHubリポジトリにて公開しており,
+付録にプラットフォームのURLを記載している.次に,各構成要素の電気配線
+について述べる.前節で述べた通り,通信ケーブルおよび
+電源ケーブルはデイジーチェーン接続によって各モータと
+スリップリングへ順に接続する.この際,各機器から次の機器へ
+配線を中継するため,コネクタ部分でケーブルを二股に分岐
+させる必要がある.そこで, Fig. \ref{Fig:feru1}に示す
+ようにフェルール端子を用いて2本のケーブルをまとめて
+圧着し, Fig. \ref{Fig:feru2}に示すようにモータ側の
+コネクタへ差し込み,接続をした.
+また, USB-RS485変換モジュールにおいても, GND端子に
+フェルール端子を取り付けてFig. 5.6のように安定化電源
+のGNDと接続する.
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.3]
+      {images/png/kumitate.png}
+ \caption{Hardware configuration of the real robot}
+ \label{Fig:kumi}
+\end{figure}
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.2]
+      {images/png/feru1.jpg}
+ \caption{Hardware configuration of the real robot}
+ \label{Fig:feru1}
+\end{figure}
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.2]
+      {images/png/feru2.jpg}
+ \caption{Hardware configuration of the real robot}
+ \label{Fig:feru2}
+\end{figure}
 
 \newpage
