@@ -1,6 +1,100 @@
 %!TEX root = ../thesis.tex
 
+本章では,シミュレーションで扱うロボットモデルの構築
+及び,シミュレーション環境の構築について述べる.
+
 \section{ロボットモデルの構築}
+
+本節では, Studio 2.0で設計したメカニズムを基に,
+シミュレーションで使用するロボットモデルの構築を行う.
+
+まず, 3DCADソフトであるOnshapeを用いて,
+設計したメカニズムを簡略化した3Dモデルを作成する.
+簡略化にあたっては, Fig. \ref{Fig:bunkai}に示すように
+メカニズム全体を各要素に分割し,それぞれの要素を個別に
+設計した.脚部のリンクについても同様に,各パーツごとに
+分割して設計している.また,モデルの簡略化が目的のため,ギア
+は省略している. LEGOパーツの寸法についてはStarbrick社の
+Webサイト\cite{LEGO}を参考に各部品を設計した.
+
+次に,設計した各要素をリンクとして扱い,それぞれにリンク名を
+付与した. Table \ref{tab:link}は,そのリンク名が
+Fig. \ref{Fig:bunkai}に示すどの番号に対応しているかを
+まとめたものである.また, Onshape上で各リンク同士を
+拘束する際のジョイント名も付与した. 
+Table \ref{tab:joint}に,各ジョイントが拘束している
+リンクの組と,フリージョイント・固定ジョイントの種別を示す.
+これらの設定を経て, Onshape上でアセンブリを行ったモデルの
+外観を Fig. \ref{Fig:onshape} に示す.
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.25]
+      {images/png/bunkai.jpg}
+ \caption{Component breakdown of the robot mechanism}
+ \label{Fig:bunkai}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Link names}
+  \label{tab:link}
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{cl}
+    \hline
+    \textbf{番号} & \textbf{リンク名} \\
+    \hline
+    ① & base \\
+    ② & base\_link \\
+    ③ & boom \\
+    ④ & boom\_01 \\
+    ⑤ & boom\_link2 \\
+    ⑥ & boom\_link2\_01 \\
+    ⑦ & counterweight \\
+    ⑧ & boom\_base \\
+    ⑨ & motor \\
+    ⑩ & body \\
+    ⑪ & pin \\
+    ⑫ & leg\_link1 \\
+    ⑬ & leg\_link2 \\
+    ⑭ & leg\_link3 \\
+    ⑮ & leg \\ 
+    \hline
+  \end{tabular}
+\end{table}
+\newpage
+
+\begin{table}[htbp]
+  \centering
+  \caption{Joint names and types}
+  \label{tab:joint}
+  \renewcommand{\arraystretch}{1.2} % 行間にゆとりを持たせる
+  \begin{tabular}{llc}
+    \hline
+    \textbf{ジョイント名} & \textbf{リンクの組} & \textbf{ジョイントの種類} \\
+    \hline
+    joint\_1 & base \& base\_link & free \\
+    joint\_2\_1\_1 & base\_link \& boom & free \\
+    joint\_2\_1\_2 & base\_link \& boom\_01 & free \\
+    joint\_2\_2\_1 & base\_link \& boom\_link2\_01 & free \\
+    joint\_2\_2\_2 & base\_link \& boom\_link2 & free \\
+    fixed\_1\_1 & boom\_01 \& counterweight & fixed \\
+    fixed\_1\_2 & boom \& counterweight & fixed \\
+    joint\_2\_3\_1 & boom\_base \& boom & free \\
+    joint\_2\_3\_2 & boom\_base \& boom\_01 & free \\
+    joint\_2\_4\_1 & boom\_base \& boom\_link2\_01 & free \\
+    joint\_2\_4\_2 & boom\_base \& boom\_link2 & free \\
+    fixed\_2 & boom\_base \& motor & fixed \\
+    joint\_3 & motor \& body & free \\
+    joint\_4\_1 & body \& leg\_link1 & free \\
+    joint\_4\_2 & leg\_link1 \& leg\_link2 & free \\
+    joint\_4\_3 & leg\_link2 \& leg & free \\
+    joint\_5\_1 & body \& leg\_link3 & free \\
+    joint\_5\_2 & leg\_link3 \& leg & free \\
+    pin & leg\_link1 \& pin & fixed \\
+    \hline
+  \end{tabular}
+\end{table}
+\newpage
 
 \begin{figure}[hbtp]
   \centering
