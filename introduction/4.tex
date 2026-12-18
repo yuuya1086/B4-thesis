@@ -19,17 +19,18 @@ Webサイト\cite{LEGO}を参考に各部品を設計した.
 
 次に,設計した各要素をリンクとして扱い,それぞれにリンク名を
 付与した. Table \ref{tab:link}は,そのリンク名が
-Fig. \ref{Fig:bunkai}に示すどの番号に対応しているかを
-まとめたものである.また, Onshape上で各リンク同士を
-拘束する際のジョイント名も付与した. 
-Table \ref{tab:joint}に,各ジョイントが拘束している
-リンクの組と,フリージョイント・固定ジョイントの種別を示す.
-これらの設定を経て, Onshape上でアセンブリを行ったモデルの
-外観を Fig. \ref{Fig:onshape} に示す.
+Fig. \ref{Fig:bunkai}に示すどの番号に対応しているかと,
+各リンクの質量をまとめたものである.なお,表中のcounterweight
+の質量には重り本体を含まず,重りを載せるリンク部分のみの質量
+を記載している.また, Onshape上で各リンク同士を拘束する際の
+ジョイント名も付与した. Table \ref{tab:joint}に,各ジョイント
+が拘束しているリンクの組と,フリージョイント・固定ジョイントの
+種別を示す.これらの設定を経て, Onshape上でアセンブリを行った
+モデルの外観を Fig. \ref{Fig:onshape} に示す.
 \begin{figure}[hbtp]
   \centering
- \includegraphics[keepaspectratio, scale=0.25]
-      {images/png/bunkai.jpg}
+ \includegraphics[keepaspectratio, scale=0.4]
+      {images/png/bunkai.png}
  \caption{Component breakdown of the robot mechanism}
  \label{Fig:bunkai}
 \end{figure}
@@ -39,25 +40,25 @@ Table \ref{tab:joint}に,各ジョイントが拘束している
   \caption{Link names}
   \label{tab:link}
   \renewcommand{\arraystretch}{1.2}
-  \begin{tabular}{cl}
+  \begin{tabular}{clc}
     \hline
-    \textbf{番号} & \textbf{リンク名} \\
+    \textbf{番号} & \textbf{リンク名} & \textbf{質量（g）} \\
     \hline
-    ① & base \\
-    ② & base\_link \\
-    ③ & boom \\
-    ④ & boom\_01 \\
-    ⑤ & boom\_link2 \\
-    ⑥ & boom\_link2\_01 \\
-    ⑦ & counterweight \\
-    ⑧ & boom\_base \\
-    ⑨ & motor \\
-    ⑩ & body \\
-    ⑪ & pin \\
-    ⑫ & leg\_link1 \\
-    ⑬ & leg\_link2 \\
-    ⑭ & leg\_link3 \\
-    ⑮ & leg \\ 
+    ① & base & 123 \\
+    ② & base\_link & 292 \\
+    ③ & boom & 59\\
+    ④ & boom\_01 & 59\\
+    ⑤ & boom\_link2 & 29\\
+    ⑥ & boom\_link2\_01 & 29\\
+    ⑦ & counterweight & 24\\
+    ⑧ & boom\_base & 9\\
+    ⑨ & motor & 85\\
+    ⑩ & body & 222\\
+    ⑪ & pin & 1\\
+    ⑫ & leg\_link1 & 2\\
+    ⑬ & leg\_link2 & 3\\
+    ⑭ & leg\_link3 & 3\\
+    ⑮ & leg & 4\\ 
     \hline
   \end{tabular}
 \end{table}
