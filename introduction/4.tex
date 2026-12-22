@@ -111,6 +111,37 @@ Fig. \ref{Fig:bunkai}に示すどの番号に対応しているかと,
 \subsection{counterweightの計算}
 
 counterweightとして使用する重りの質量を決定する.
+ counterweightの質量は, Onshapeでアセンブリした
+モデル（Fig. \ref{Fig:onshape}）から重心位置を算出
+することにより決定した.まず, Onshapeで作成した
+各リンクの質量および材質を設定した.ここでは, 
+ LEGOパーツの材質としてABS樹脂を割り当てている.
+次に, Onshapeの「質量特性と断面特性」機能を使用し, 
+baseおよびbase\_linkを除いたリンクを選択して重心位置
+を算出した（Fig. \ref{Fig:juusin}）. Fig. \ref{Fig:juusin}
+に示すように, base, base\_link以外のリンクは黄色く表示されている.
+ counterweightの質量を
+パラメータとして変化させ,選択したリンクの重心が
+回転軸の真上に一致する条件を求めた結果,釣り合いに必要
+なcounterweightの質量は334gとなった.
+なお,作成したOnshapeのモデルではLEGOパーツの肉抜き
+や穴形状を簡略化しており,実機より各リンクがわずかに
+重く算出される可能性がある.また, bodyには2台のモータ
+が取り付けられているものの,材質をABS樹脂で統一して
+計算しているため正確な密度とは異なっている．
+これらの誤差に加え，実機において脚側をわずかに重く
+設定したいという設計意図を踏まえ，
+実機では334gを基準値として質量を微調整
+できる構造を採用する．
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.55]
+      {images/png/juusin.png}
+ \caption{Center of mass calculation in Onshape}
+ \label{Fig:juusin}
+\end{figure}
+\newpage
 
 \section{シミュレーション環境の構築}
 
