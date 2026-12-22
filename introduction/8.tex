@@ -1,4 +1,190 @@
 %!TEX root = ../thesis.tex
 
-\section{学習の設定}
+本章では,前章で構築したシミュレーション環境上で
+強化学習を行い,ロボットの移動制御方策を獲得する
+ための問題設定,報酬設計,学習条件および学習結果に
+ついて述べる.
+
+\section{強化学習設定}
+
+本節では,強化学習におけるタスク定義,報酬設計,
+学習条件,およびドメインランダマイゼーションの
+設定について述べる.
+
+\subsection{タスク定義}
+
+脚によってbodyを支持しながら固定されたbaseの
+周囲を旋回する制御方策を強化学習により獲得する.
+joint\_1の開始位置からの角変位を増加させることを
+目的とする.シミュレーション環境は,
+状態空間$\mathcal{S}$,行動空間$\mathcal{A}$,
+状態遷移確率$P$,報酬関数$r$,初期状態分布$\rho_0$,
+割引率$\gamma$からなるマルコフ決定過程$\mathcal{M}=(\mathcal{S},\mathcal{A},P,r,\rho_0,\gamma)$として表す.
+
+シミュレータ内部の環境状態には,物理計算や報酬計算
+に必要なすべての情報が含まれており,関節の位置・速度
+,床とbodyの接触状態,各剛体の運動状態に加え,
+現在の制御段階,指令遅延の履歴,ランダム化された
+物理パラメータ,および過去のモータの最大変位などの
+履歴情報から構成される.一方,実機と同じ条件にするため
+,方策および価値関数には各モータのエンコーダから
+取得可能な情報（関節角度・角速度）のみを入力する.
+このように,環境全体の遷移はMDPとして定式化される
+ものの,方策が観測できる情報はその一部に限られる
+部分観測問題として扱う.
+
+\subsection{行動空間}
+
+物理シミュレーションの更新周期を60Hz,方策の推論周期
+を20Hzとし,デシメーション数を3として方策の出力を
+3物理ステップにわたって保持する.
+
+方策が直接制御する対象はjoint\_4\_1, joint\_5\_1
+の2関節であり,行動はトルク指令や前時刻からの角度増分
+ではなく,初期姿勢から目標角度を指令し,出力とする.
+
+各目標角度への追従には,指令遅延を含むPhysxの
+アクチュエータモデル（DelayedImplicitActuatorCfg）を
+用いた.ギアは減速比$N=5$の理想減速機として扱う.
+モータはPD制御を行ない,　Pゲインを$K_p = 4.0\,\mathrm{N\cdot m/rad}$,
+Dゲイン$K_d = 0.1\,\mathrm{N\cdot m\cdot s/rad}$,
+ギアを考慮した最大モータトルク$0.325\,\mathrm{N\cdot m}$（モーター最大トルク $0.065\,\mathrm{N\cdot m}$）,
+モータ速度上限 $5\,\mathrm{rad/s}$,指令遅延0～2物理ステップ
+（0～約33.3ms）に設定した.
+
+\subsection{観測空間}
+
+方策および価値関数に入力する観測ベクトル
+ $\boldsymbol{o}_t \in \mathbb{R}^{10}$ は,
+実機のエンコーダから取得可能な情報のみで構成する.
+具体的には, 5つの関節（joint\_1, joint\_2\_1, joint\_3, joint\_4\_1, joint\_5\_1）
+について,初期姿勢からの相対角度 $\tilde{q}_j = q_j - q_{j,0}$ 
+および位置の有限差分から求めた関節角速度 $\dot{q}_j$ の
+計10次元を次式のように配置した.
+\begin{equation}
+  \boldsymbol{o}_t =
+  \begin{bmatrix}
+    \tilde{q}_1 & \tilde{q}_{2\_1} & \tilde{q}_3 & \tilde{q}_{4\_1} & \tilde{q}_{5\_1} &
+    \dot{q}_1 & \dot{q}_{2\_1} & \dot{q}_3 & \dot{q}_{4\_1} & \dot{q}_{5\_1}
+  \end{bmatrix}^{\mathsf{T}}
+  \label{eq:observation}
+\end{equation}
+
+ここで, joint\_1 は複数回転を連続的に扱うため,
+$360^\circ$でリセットされないようにアンラップ角として
+処理している.また,センサ誤差に対する頑健性を高める
+ため,観測値には関節角度の固定バイアスおよびサンプル
+ごとのノイズ（詳細は7.1.8節で述べる）を付与する.
+さらに,行動を決定する方策（Actor）および状態価値を
+推定する価値関数（Critic）への入力時には,
+学習中に更新される各観測次元の平均と分散を用いて,
+観測値を正規化し,各次元の数値の大きさをそろえる.
+
+なお, bodyの位置,bodyの底面から床への距離,
+脚の接地の状態,および直前の行動は方策の入力
+には含めない.これらのうち必要なシミュレーション
+情報のみを,報酬計算および終了判定に利用する.
+
+\subsection{状態遷移}
+
+各エピソードは,bodyを床に置いた状態から開始し,
+以下の5段階を順に遷移する.
+\begin{enumerate}
+  \item 立ち上がり姿勢への復帰・静止確認（0.5\,s）
+  \item bodyの持ち上げ補間（4.0\,s）
+  \item 支持状態の確認（0.1\,s）
+  \item 学習方策への切替（0.5\,s）
+  \item 学習方策による移動（最大60\,s）
+\end{enumerate}
+
+床に置いた状態を初期姿勢とし,各ジョイントの角度を$0^\circ$
+とする.初期姿勢をFig. \ref{Fig:syoki}に示す.立ち上がり姿勢の
+目標角は, joint\_3を $-20^\circ$,
+ joint\_4\_1を $20^\circ$, joint\_5\_1を $30^\circ$ 
+とした.立ち上がり姿勢をFig. \ref{Fig:tachi}に示す.
+学習方策への移行には,立ち上がり時間の経過に
+加えて, joint\_3が目標角から $5^\circ$ 以内,
+脚接地または直近の接地履歴が存在すること,
+脚の床離隔が $2\,\mathrm{mm}$ 以下,
+body最下点の床離隔が $15\,\mathrm{mm}$ 以上,
+および対象関節速度が $0.5\,\mathrm{rad/s}$ 以下
+であるという全条件を課した.
+joint\_3は開始後,立ち上がり姿勢の目標角までは
+駆動するが,方策切り替え時には $0.2\,\mathrm{s}$ まで
+支持を保持しながらゲインを低下させ,切替完了後は
+受動とする.なお,準備開始から $10\,\mathrm{s}$ 以内
+にこれらの遷移が完了しない場合は準備失敗としている.
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.3]
+      {images/png/syoki.png}
+ \caption{Initial pose}
+ \label{Fig:syoki}
+\end{figure}
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.3]
+      {images/png/tachi.png}
+ \caption{Standing pose}
+ \label{Fig:tachi}
+\end{figure}
+\newpage
+
+\subsection{報酬関数}
+\subsection{終了条件}
+
+各エピソードは以下の5条件のいずれかが成立した時点で終了する.
+\begin{enumerate}
+  \item body最下点の床離隔が $5\,\mathrm{mm}$ 以下（$I_{\mathrm{corner},t}$）
+  \item bodyと床面との接触力ベクトルの大きさが $0.01\,\mathrm{N}$ 超（$I_{\mathrm{contact},t}$）
+  \item 転倒判定として $|q_3| > 1.0\,\mathrm{rad}$（$I_{\mathrm{fall},t}$）
+  \item 準備開始から $10\,\mathrm{s}$ 以内に準備段階が完了しない
+  \item 準備完了後 $60\,\mathrm{s}$ が経過（タイムアウト）
+\end{enumerate}
+
+(1)〜(3)は失敗終了とし,それぞれ成立時に $-10$ の
+ペナルティを付与する.複数の条件が同時に成立した
+場合は,該当するペナルティを加算して与える.
+ただし,初期姿勢からの立ち上がり動作を許容するため,
+ body最下点が一度 $10\,\mathrm{mm}$ 以上離床する
+までは(1)および(2)の判定を無効化する.
+
+\subsection{学習条件}
+
+方策および価値関数の学習には, RSL-RLに実装された
+PPO（Proximal Policy Optimization）を用いた.
+行動を決定する方策（Actor）と状態価値を推定する
+価値関数（Critic）はパラメータを共有しない独立した
+多層パーセプトロン（MLP）とし,いずれも隠れ層を
+128ユニットの2層,活性化関数をELUとした.
+これらのネットワーク構成を含む学習条件および主な
+ハイパーパラメータを表\ref{tab:ppo_params}に示す.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Training settings and main hyperparameters}
+  \label{tab:ppo_params}
+  \begin{tabular}{lc}
+    \hline
+    項目 & 設定値 \\
+    \hline
+    学習アルゴリズム & PPO（RSL-RL） \\
+    ネットワーク構造 & Actor / Critic 独立 MLP \\
+    隠れ層ユニット数 & 128 $\times$ 2 \\
+    活性化関数 & ELU \\
+    並列環境数 & 〇〇 \\
+    ロールアウト長（ステップ数/反復） & 〇〇 \\
+    総学習イテレーション数 & 〇〇 \\
+    割引率 $\gamma$ & 〇〇 \\
+    GAE係数 $\lambda$ & 〇〇 \\
+    クリッピング係数 $\epsilon$ & 〇〇 \\
+    学習率 & 〇〇 \\
+    エポック数 & 〇〇 \\
+    ミニバッチ数 & 〇〇 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\subsection{ドメインランダマイゼーション}
 
