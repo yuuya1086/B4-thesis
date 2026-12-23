@@ -1,14 +1,38 @@
 %!TEX root = ../thesis.tex
 
-\section{ハードウェアの要求仕様}
+本章では,前章でiteration\_6000まで学習した
+モデルを用い,獲得した方策を実機で試行する際の手順と
+試行結果について述べる.
 
-\begin{figure}[hbtp]
-  \centering
- \includegraphics[keepaspectratio, scale=0.8]
-      {images/RaspberryPiMouse.png}
- \caption{Example}
- \label{Fig:Example}
-\end{figure}
+\section{試行手順}
 
-\subsubsection{etc...}
+本節では,実機での試行手順について述べる.
+以下の手順で学習方策を実機に適用し,試行を行う.
+
+\begin{enumerate}
+  \item \textbf{初期姿勢の登録}：実機の各関節を初期姿勢に合わせ,その姿勢を登録する.
+  \item \textbf{登録した初期姿勢への復帰}：脚を駆動するjoint\_4\_1およびjoint\_5\_1を,保存済みの初期姿勢へ戻す.なお,復帰中の目標角度の変更速度は$1\,^\circ/\mathrm{s}$とする.
+  \item \textbf{5台のエンコーダの読み取り}：joint\_1, joint\_2\_1, joint\_3, joint\_4\_1, およびjoint\_5\_1の角度と速度を取得し,登録した原点,回転方向,ならびにギア比を反映する.
+  \item \textbf{ONNXで推論}：取得した角度5個および速度5個の計10個の値を入力として推論を行う.
+  \item \textbf{目標角度への変換}：推論出力を各関節の目標角度へ変換する.
+  \item \textbf{モータへの位置指令の送信}：RS485通信を用いて,脚を駆動するモータに位置指令を送信する.
+\end{enumerate}
+
+上記の3〜6の処理を0.05\,sごと（20\,Hz）に繰り返し
+実行し,試行終了時は両モータの出力をOFFにする.
+
+\section{実機での試行結果}
+
+学習方策を実機に適用した結果,初期姿勢から
+立ち上がり姿勢への復帰動作は成功したものの,
+方策へ移行して脚を駆動させた直後にbodyが傾き,
+即座に転倒した.脚の駆動自体は確認されたが,転倒に
+より移動動作には至らない結果となった.
+
+\section{考察}
+
+本節では,実機での試行においてシミュレーションと
+同様の挙動が得られなかった原因について考察する.
+
+
 \newpage
