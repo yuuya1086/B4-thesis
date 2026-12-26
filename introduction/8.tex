@@ -139,9 +139,9 @@ bodyが$-20\,\mathrm{s}$以下に傾きやすいという実機に挙動を合�
 
 各エピソードは以下の5条件のいずれかが成立した時点で終了する.
 \begin{enumerate}
-  \item bodyの最下点と床との距離が $5\,\mathrm{mm}$ 以下（$I_{\mathrm{corner},t}$）
-  \item bodyと床面との接触力の大きさが $0.01\,\mathrm{N}$ 超（$I_{\mathrm{contact},t}$）
-  \item 転倒判定として $|q_3| > 1.0\,\mathrm{rad}$（$I_{\mathrm{fall},t}$）
+  \item bodyの最下点と床との距離が $5\,\mathrm{mm}$ 以下
+  \item bodyと床面との接触力の大きさが $0.01\,\mathrm{N}$ 超
+  \item 転倒判定として $|q_3| > 1.0\,\mathrm{rad}$
   \item 準備開始から $10\,\mathrm{s}$ 以内に準備段階が完了しない
   \item 準備完了後 $60\,\mathrm{s}$ が経過（タイムアウト）
 \end{enumerate}
@@ -196,7 +196,7 @@ PPO（Proximal Policy Optimization）を用いた.
   \label{tab:reward_weights}
   \begin{tabular}{lrl}
     \hline
-    評価内容 & 重み & 目的 \\
+    報酬項 & 重み & 目的 \\
     \hline
     新たな移動量 & $+16$ & 開始位置から離れる動作を促す \\
     目標移動速度 & $+4$ & 15秒で1周する速度を目指す \\
@@ -280,10 +280,20 @@ bodyが傾いた状態での移動が報酬関数において
 十分に評価されておらず,シミュレーション上では
 bodyの傾きを避けるためにその場で静止する挙動が
 多く見られ,移動はほとんど達成されなかった. 
-Fig. ?に学習曲線を示す. Fig. ?に示すように, 
-joint\_1の角変位は学習初期に一時的に増加したものの,
-後半では徐々に0へ近いてほとんど変化しなくなっており,
-ロボットが移動動作を獲得できていないことが分かる.
+Fig. \ref{Fig:joint1}はjoint\_1の角変位を示す.
+ Fig. \ref{Fig:joint1}に示すように, joint\_1の角度
+は学習初期に一時的に増加したものの,後半では徐々に0へ
+近いてほとんど変化しなくなっており,ロボットが移動動作
+を獲得できていないことが分かる.
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=1.0]
+      {images/png/joint\_1.png}
+ \caption{Angular displacement of joint\_1 (iteration\_2000)}
+ \label{Fig:joint1}
+\end{figure}
+\newpage
 
 その場で静止をする挙動を抑制して移動動作の
 獲得を促すため,報酬関数を以下のように調整した.
@@ -299,23 +309,76 @@ joint\_1の角変位は学習初期に一時的に増加したものの,
 \subsection{iteration\_4000}
 
 報酬関数を調整し, iteration\_4000まで
-学習を行った結果,学習曲線はFig. ??のようになった.
- Fig. ??に示すように, joint\_1の角変位が学習の進行
+学習を行った結果, joint\_1の角変位
+はFig. \ref{Fig:joint1 of 4000}のようになった.
+ Fig. \ref{Fig:joint1 of 4000}に示すように, joint\_1の角変位が学習の進行
 に伴って増加していることが分かる.また,シミュレーション
 上では,その場で静止する挙動が改善され, bodyが傾いた
 状態でも移動動作を行うことが確認できた.
 
-一方で,Fig. ??に示すように, body底面と床面との距離
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=1.0]
+      {images/png/joint\_1\_4000.png}
+ \caption{Angular displacement of joint\_1 (iteration\_4000)}
+ \label{Fig:joint1 of 4000}
+\end{figure}
+\newpage
+
+一方で, Fig. \ref{Fig:body 4000}に示すように, body底面と床面との距離
 が10\,mmと近く,シミュレーション上では脚が振動しながら
 移動している様子が確認された.そのため, body底面と床面
 との距離を立ち上がり姿勢における高さ（40\,mm）よりやや
 低い35\,mm程度に維持できるよう報酬を設定し,
  iteration\_6000まで再学習を行った.
 
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.9]
+      {images/png/body\_low\_4000.png}
+ \caption{Distance between the bottom of the body and the floor (iteration\_4000)}
+ \label{Fig:body 4000}
+\end{figure}
+
 \subsection{iteration\_6000}
-報酬関数を調整し, iteration\_4000まで
-学習を行った結果,学習曲線はFig. ??のようになった.
- Fig. ??に示すように, body底面と床面との距離は
+報酬関数を調整し, iteration\_6000まで
+学習を行った結果, bodyと床との距離はFig. \ref{Fig:body 6000}のようになった.
+ Fig. \ref{Fig:body 6000}に示すように, body底面と床面との距離は
 わずかに改善されたものの,依然として35\,mm程度を維持
 しながら移動するには至っていないことが分かる.
 
+また, iteration\_0～6000までの,平均エピソード報酬, joint\_1の
+角変位,およびbody底面と床との距離の推移をそれぞれFig. \ref{Fig:reward 0 6000},
+ \ref{Fig:joint1 0 6000}, \ref{Fig:body 0 6000}に示す.
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.75]
+      {images/png/body\_low\_6000.png}
+ \caption{Distance between the bottom of the body and the floor (iteration\_6000)}
+ \label{Fig:body 6000}
+\end{figure}
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=1.0]
+      {images/png/reward\_0\_6000.png}
+ \caption{Mean episode reward (iteration\_0～6000)}
+ \label{Fig:reward 0 6000}
+\end{figure}
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=1.0]
+      {images/png/joint1\_0\_6000.png}
+ \caption{Angular displacement of joint\_1 (iteration\_0～6000)}
+ \label{Fig:joint1 0 6000}
+\end{figure}
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.9]
+      {images/png/body\_0\_6000.png}
+ \caption{Distance between the bottom of the body and the floor (iteration\_0～6000)}
+ \label{Fig:body 0 6000}
+\end{figure}
