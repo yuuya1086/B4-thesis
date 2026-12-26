@@ -131,7 +131,6 @@ joint\_3は開始後,立ち上がり姿勢の目標角までは
 \end{figure}
 \newpage
 
-\subsection{報酬関数}
 \subsection{終了条件}
 
 各エピソードは以下の5条件のいずれかが成立した時点で終了する.
@@ -173,19 +172,13 @@ PPO（Proximal Policy Optimization）を用いた.
     ネットワーク構造 & Actor / Critic 独立 MLP \\
     隠れ層ユニット数 & 128 $\times$ 2 \\
     活性化関数 & ELU \\
-    並列環境数 & 〇〇 \\
-    ロールアウト長（ステップ数/反復） & 〇〇 \\
-    総学習イテレーション数 & 〇〇 \\
-    割引率 $\gamma$ & 〇〇 \\
-    GAE係数 $\lambda$ & 〇〇 \\
-    クリッピング係数 $\epsilon$ & 〇〇 \\
-    学習率 & 〇〇 \\
-    エポック数 & 〇〇 \\
-    ミニバッチ数 & 〇〇 \\
+    並列環境数 & 8 \\
+    総学習イテレーション数 & 2000 \\
     \hline
   \end{tabular}
 \end{table}
 
+\subsection{報酬関数}
 \subsection{ドメインランダマイゼーション}
 
 \section{学習結果}
