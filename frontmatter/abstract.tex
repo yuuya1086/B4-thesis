@@ -25,7 +25,7 @@
 ロボットを設計・製作した．さらに，対応するシミュレーション環境を構築
 して強化学習を実施し，得られた方策を実機で検証した．検証の結果，
 シミュレーションと実機の間に複数のギャップが存在し，実機適用に向けた
-課題が残ったため，実機を検証するための環境の構築のしやすさを実証する
+課題が残ったため，実機を検証するための環境の構築の容易性を実証する
 までには至らなかった．
 
 キーワード: 脚移動,強化学習の検証,ロボットプラットフォーム
@@ -42,8 +42,32 @@
 \vspace{1.0zh}
 %
 
-In this study, we propose a legged robot platform to facilitate the validation of reinforcement learning, and we conducted the design and fabrication of the robot, the construction of a simulation environment, reinforcement learning, and real-world validation. In recent years, locomotion control using reinforcement learning has been actively studied in the field of humanoid robotics; however, significant barriers remain when validating trained policies on real hardware. Many existing humanoid robots are expensive and difficult to reconfigure mechanically, and implementing policies requires advanced expertise and considerable effort. Consequently, building a real-world validation environment poses a high hurdle for researchers aiming to rapidly test control techniques and learning algorithms.
+In this study, we propose a legged robot platform designed 
+to facilitate the validation of reinforcement learning, 
+covering the design and fabrication of the robot, the 
+construction of a simulation environment, reinforcement 
+learning training, and real-world validation. 
+While locomotion control using reinforcement learning 
+has been actively studied in the field of humanoid robotics, 
+significant barriers remain when validating trained policies 
+on real hardware. Many existing humanoid robots are expensive 
+and difficult to reconfigure mechanically, and implementing 
+learned policies requires advanced expertise and substantial 
+effort. Consequently, establishing a real-world testing 
+environment presents a high hurdle for researchers aiming to 
+rapidly validate control techniques and learning algorithms.
 
-To address these challenges, we considered the ease of both hardware fabrication and simulation environment construction from the design stage. Specifically, we designed and fabricated a robot combining easily reconfigurable LEGO parts with readily available actuators. Furthermore, we constructed a corresponding simulation environment, conducted reinforcement learning, and validated the resulting policy on the physical robot. The validation results revealed multiple gaps between the simulation and the real world. Because challenges remain in applying the policy to real hardware, we have not yet fully demonstrated the ease of constructing a real-world validation environment.
+To address these challenges, we considered the ease of both 
+hardware fabrication and simulation environment construction 
+from the design stage. Specifically, we designed and built a 
+robot combining easily assembled and reconfigurable LEGO 
+components with readily available actuators. Furthermore, 
+we constructed a corresponding simulation environment, 
+conducted reinforcement learning training, and validated 
+the obtained policies on the real robot. The validation 
+results revealed several gaps between the simulation and 
+the real robot, leaving challenges for real-world deployment; 
+therefore, we were unable to fully demonstrate the ease of 
+constructing an environment for real-world validation.
 
 keywords: Legged locomotion, Reinforcement learning validation, Robot platform
