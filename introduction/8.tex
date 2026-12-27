@@ -121,15 +121,15 @@ bodyが$-20\,\mathrm{s}$以下に傾きやすいという実機に挙動を合�
 
 \begin{figure}[hbtp]
   \centering
- \includegraphics[keepaspectratio, scale=0.3]
-      {images/png/syoki.png}
+ \includegraphics[keepaspectratio, scale=0.5]
+      {images/png/0pose.png}
  \caption{Initial pose}
  \label{Fig:syoki}
 \end{figure}
 \begin{figure}[hbtp]
   \centering
- \includegraphics[keepaspectratio, scale=0.3]
-      {images/png/tachi.png}
+ \includegraphics[keepaspectratio, scale=0.5]
+      {images/png/raise.png}
  \caption{Standing pose}
  \label{Fig:tachi}
 \end{figure}
@@ -163,6 +163,7 @@ PPO（Proximal Policy Optimization）を用いた.
 128ユニットの2層,活性化関数をELUとした.
 これらのネットワーク構成を含む学習条件および主な
 ハイパーパラメータを表\ref{tab:ppo_params}に示す.
+また,学習している様子をFig. \ref{Fig:gakusyu}に示す.
 
 \begin{table}[htbp]
   \centering
@@ -181,6 +182,15 @@ PPO（Proximal Policy Optimization）を用いた.
     \hline
   \end{tabular}
 \end{table}
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.65]
+      {images/png/gakusyu.png}
+ \caption{Reinforcement learning training process}
+ \label{Fig:gakusyu}
+\end{figure}
+
 
 \subsection{報酬項}
 

@@ -17,18 +17,19 @@
 設計した.脚部のリンクについても同様に,各パーツごとに
 分割して設計している.また,モデルの簡略化が目的のため,ギア
 は省略している. LEGOパーツの寸法についてはStarbrick社の
-Webサイト\cite{LEGO}を参考に各部品を設計した.
+Webサイト[4]を参考に各部品を設計した.モデルの外観を 
+Fig. \ref{Fig:onshape} に示す.
 
 次に,設計した各要素をリンクとして扱い,それぞれにリンク名を
 付与した. Table \ref{tab:link}は,そのリンク名が
 Fig. \ref{Fig:bunkai}に示すどの番号に対応しているかと,
 各リンクの質量をまとめたものである.なお,表中のcounterweight
-の質量には重り本体を含まず,重りを載せるリンク部分のみの質量
+の質量には重りを含まず,重りを載せるリンク部分のみの質量
 を記載している.また, Onshape上で各リンク同士を拘束する際の
 ジョイント名も付与した. Table \ref{tab:joint}に,各ジョイント
 が拘束しているリンクの組と,フリージョイント・固定ジョイントの
 種別を示す.これらの設定を経て, Onshape上でアセンブリを行った
-モデルの外観を Fig. \ref{Fig:onshape} に示す.
+
 \begin{figure}[hbtp]
   \centering
  \includegraphics[keepaspectratio, scale=0.4]
@@ -36,6 +37,14 @@ Fig. \ref{Fig:bunkai}に示すどの番号に対応しているかと,
  \caption{Component breakdown of the robot mechanism}
  \label{Fig:bunkai}
 \end{figure}
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.6]
+      {images/png/onshape.png}
+ \caption{Robot model in Onshape}
+ \label{Fig:onshape}
+\end{figure}
+\newpage
 
 \begin{table}[htbp]
   \centering
@@ -87,11 +96,11 @@ Fig. \ref{Fig:bunkai}に示すどの番号に対応しているかと,
     joint\_2\_4\_1 & boom\_base \& boom\_link2\_01 & free \\
     joint\_2\_4\_2 & boom\_base \& boom\_link2 & free \\
     fixed\_2 & boom\_base \& motor & fixed \\
-    joint\_3 & motor \& body & free \\
-    joint\_4\_1 & body \& leg\_link1 & free \\
+    joint\_3 & motor \& body & active joint \\
+    joint\_4\_1 & body \& leg\_link1 & active joint \\
     joint\_4\_2 & leg\_link1 \& leg\_link2 & free \\
     joint\_4\_3 & leg\_link2 \& leg & free \\
-    joint\_5\_1 & body \& leg\_link3 & free \\
+    joint\_5\_1 & body \& leg\_link3 & active joint \\
     joint\_5\_2 & leg\_link3 \& leg & free \\
     pin & leg\_link1 \& pin & fixed \\
     \hline
@@ -99,14 +108,7 @@ Fig. \ref{Fig:bunkai}に示すどの番号に対応しているかと,
 \end{table}
 \newpage
 
-\begin{figure}[hbtp]
-  \centering
- \includegraphics[keepaspectratio, scale=0.8]
-      {images/png/onshape.png}
- \caption{Robot model in Onshape}
- \label{Fig:onshape}
-\end{figure}
-\newpage
+
 
 \subsection{counterweightの計算}
 
@@ -130,8 +132,7 @@ baseおよびbase\_linkを除いたリンクを選択して重心位置
 が取り付けられているものの,材質をABS樹脂で統一して
 計算しているため正確な密度とは異なっている．
 これらの誤差に加え，実機において脚側をわずかに重く
-設定したいという設計意図を踏まえ，
-実機では334gを基準値として質量を微調整
+設定するため,実機では334gを基準値として質量を微調整
 できる構造を採用する．
 
 \begin{figure}[hbtp]
@@ -171,6 +172,27 @@ Exclude from Articulationを有効にした.
 設定しているが, Isaac Simではジョイントで直接接続された
 隣り合うリンク同士の衝突判定が行われない仕様であるため, 
 pinとleg\_link2を意図的に衝突させるための設定としての役割も
-兼ねている.
+兼ねている. pinとleg\_link2を衝突させる意図としては,
+脚のリンクがFig. \ref{Fig:toku}に示すように,特異姿勢になり
+移動動作に支障が出ないようにするためである.
+
+シミュレーションへのモデルのインポートの様子をFig. \ref{Fig:import}
+に示す.
+
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.6]
+      {images/png/toku.png}
+ \caption{Singular configuration of the leg}
+ \label{Fig:toku}
+\end{figure}
+\begin{figure}[hbtp]
+  \centering
+ \includegraphics[keepaspectratio, scale=0.55]
+      {images/png/import.png}
+ \caption{Importing the robot model into the simulation}
+ \label{Fig:import}
+\end{figure}
+
 
 \newpage

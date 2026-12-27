@@ -28,7 +28,7 @@
     スリップリング（SLIP RING 22MM 6WR MAX 240V 2A） & 1 \\
     通信・電源ケーブル（耐熱電子ワイヤー AWG26） &  \\
     フェルール端子（PHOENIX CONTACT AI 0.5-8 WH） & 17 \\
-    DTECH USB to RS422 RS485 シリアルポートコンバーター & 1 \\
+    USB-RS485変換モジュール & 1 \\
     PC（Let's note） & 1 \\
     安定化電源 & 1 \\ 
     \hline
@@ -63,7 +63,7 @@ Fig. \ref{Fig:hard}に示すように,
 実機に実装した外観を示す.
 \begin{figure}[hbtp]
   \centering
- \includegraphics[keepaspectratio, scale=0.4]
+ \includegraphics[keepaspectratio, scale=0.6]
       {images/png/jikki.jpg}
  \caption{Hardware configuration of the real robot}
  \label{Fig:jikki}
@@ -80,7 +80,7 @@ Fig. \ref{Fig:hard}に示すように,
 について述べる.前節で述べた通り,通信ケーブルおよび
 電源ケーブルはデイジーチェーン接続によって各モータと
 スリップリングへ順に接続する.スリップリングは,回転台のギアの
-下に配置する. Fig. 5.に外観を示す.デイジーチェーン接続をする際,
+下に配置する. Fig. \ref{Fig:suli}に外観を示す.デイジーチェーン接続をする際,
 各機器から次の機器へ配線を中継するため,コネクタ部分でケーブル
 を二股に分岐させる必要がある.そこで, Fig. \ref{Fig:feru1}に
 示すようにフェルール端子を用いて2本のケーブルをまとめて
@@ -98,6 +98,12 @@ Fig. \ref{Fig:hard}に示すように,
 \end{figure}
 \begin{figure}[hbtp]
   \centering
+ \includegraphics[keepaspectratio, scale=0.55]
+      {images/png/suli.jpg}
+ \caption{Placement of the slipring}
+ \label{Fig:suli}
+\end{figure}\begin{figure}[hbtp]
+  \centering
  \includegraphics[keepaspectratio, scale=0.2]
       {images/png/feru1.jpg}
  \caption{Crimping two cables into a ferrule terminal for branching}
@@ -105,10 +111,11 @@ Fig. \ref{Fig:hard}に示すように,
 \end{figure}
 \begin{figure}[hbtp]
   \centering
- \includegraphics[keepaspectratio, scale=0.2]
-      {images/png/feru2.jpg}
+ \includegraphics[keepaspectratio, scale=0.55]
+      {images/png/feru\_2.jpg}
  \caption{Inserting the ferrule terminal into the motor connector}
  \label{Fig:feru2}
 \end{figure}
+
 
 \newpage
